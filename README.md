@@ -30,7 +30,3 @@ Oyun her oyun günü sonunda tarayıcıya otomatik kaydedilir.
 1. Bu klasördeki dosyaları bir GitHub deposunun kök dizinine koy.
 2. Depoda **Settings → Pages → Build and deployment** altında kaynak olarak `main` dalını ve `/ (root)` klasörünü seç.
 3. Birkaç dakika sonra oyun `https://<kullanıcı-adı>.github.io/<depo-adı>/` adresinde açılır.
-
-## Lisans
-
-Tüm hakları saklıdır.
