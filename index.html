@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunucu Çiftliği</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🖥️ Sunucu Çiftliği</h1>
+  <div class="stats">
+    <span title="Kasa">💰 <b id="money">0</b> ₺</span>
+    <span title="İtibar">⭐ <b id="rep">0</b></span>
+    <span title="Kullanılan / mevcut güç">⚡ <b id="power">0</b></span>
+    <span title="Kullanılan / toplam işlem kapasitesi">🧮 <b id="compute">0</b></span>
+    <span title="Hizmet seviyesi">📶 <b id="sla">100%</b></span>
+    <span title="Zaman">🕒 <b id="time">Gün 1, 00:00</b></span>
+  </div>
+  <div class="speed">
+    <button data-speed="0" title="Duraklat (Boşluk)">⏸</button>
+    <button data-speed="1" class="on">▶</button>
+    <button data-speed="3">⏩</button>
+    <button data-speed="8">⏭</button>
+  </div>
+</header>
+
+<main>
+  <section class="left">
+    <div id="tools"></div>
+    <div class="row">
+      <label><input type="checkbox" id="heatToggle"> Isı haritası (H)</label>
+    </div>
+    <div id="info" class="panel">Bir araç seçip zemine tıkla.</div>
+    <div class="row buttons">
+      <button id="saveBtn">Kaydet</button>
+      <button id="newBtn">Yeni oyun</button>
+      <button id="helpBtn">Nasıl oynanır?</button>
+    </div>
+  </section>
+
+  <section class="center">
+    <div id="event" class="event hidden"></div>
+    <canvas id="board" width="768" height="512"></canvas>
+    <div id="log" class="panel log"></div>
+  </section>
+
+  <section class="right">
+    <h2>Teklifler</h2>
+    <div id="offers"></div>
+    <h2>Aktif sözleşmeler</h2>
+    <div id="contracts"></div>
+    <h2>Hedefler</h2>
+    <div id="goals"></div>
+  </section>
+</main>
+
+<div id="tut" class="tut hidden" role="dialog" aria-live="polite">
+  <div class="tut-step" id="tutStep"></div>
+  <div id="tutText"></div>
+  <div class="buttons"><button id="tutNext" class="primary">İleri</button><button id="tutSkip">Eğitimi geç</button></div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-box" id="modalBox"></div></div>
+
+<script src="game.js"></script>
+</body>
+</html>
