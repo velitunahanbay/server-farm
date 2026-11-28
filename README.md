@@ -1,32 +1,34 @@
-# Sunucu Çiftliği
+# Server Farm
 
-Tarayıcıda oynanan, özgün bir veri merkezi yönetim oyunu. Kurulum gerektirmez.
+**Gerçekçi bir veri merkezi simülasyonu. Tarayıcıda çalışır, kurulum gerektirmez.**
+*A realistic data center simulator that runs in your browser. Turkish and English UI.*
 
-**Hemen oyna:** https://velitunahanbay.github.io/server-farm/
+**▶ Oyna / Play:** https://velitunahanbay.github.io/server-farm/
 
-*Server Farm is an original browser-based data center management game (Turkish UI). Play it at the link above.*
+![Server Farm](ekran-goruntusu.png)
 
-![Oyun ekranı](ekran-goruntusu.png)
+## Türkçe
 
-İlk açılışta adım adım bir eğitim seni yönlendirir. Daha sonra tekrar izlemek için **Nasıl oynanır? → Eğitimi baştan izle**.
+Bir colocation veri merkezi işletiyorsun. Müşteriler senden kW cinsinden kapasite kiralar, sen de güç ve soğutma zincirini kesintisiz çalıştırırsın.
 
-## Oynanış
+- **Beyaz alan:** 6 kW standart, 15 kW yüksek yoğunluk ve 40 kW GPU rafları. Soğutma için CRAH (120 kW), in-row (40 kW) ve sıvı soğutmalı GPU rafları için CDU (350 kW) kullanılır. Her rafın ısısı menzildeki ünitelere paylaştırılır, giriş sıcaklığı ASHRAE bantlarına göre izlenir (18–27 °C önerilen, 35 °C'de kapanma).
+- **Tek hat şeması:** Şebeke (MVA) → trafo → ATS/jeneratör → UPS → A/B dağıtım → IT. Her alt sistem için canlı yük ve N / N+1 / 2N yedeklilik gösterilir. Tasarım seviyesi (Tier I–IV) tahmini olarak hesaplanır.
+- **Soğutma zinciri:** Dış sıcaklığa bağlı COP'li chiller'lar, free cooling, termal depo ve koridor muhafazası.
+- **Metrikler:** canlı ve 12 aylık PUE, 365 günlük kullanılabilirlik, aylık kâr-zarar, üç zamanlı elektrik tarifesi.
+- **Olaylar:** şebeke kesintileri, jeneratörün çalışmaması, MTBF'ye dayalı arızalar, sıcak hava dalgaları, elektrik zamları. SLA altında kalan aylarda iade ödenir.
+- **Hedef:** 2 MW kiralanmış kapasite ve son 365 günde ≥ %99,99 kullanılabilirlik.
 
-- **Sunucu rafı** işlem kapasitesi üretir, elektrik tüketir ve ısınır.
-- **Soğutucu** çevresindeki 3×3 alanı soğutur. 45°C üstündeki raflar kapanır, 58°C üstünde bozulabilir.
-- **Trafo** +20 kW güç ekler (başlangıçta şebekeden 10 kW gelir).
-- **Jeneratör** yalnızca şebeke kesintisinde devreye girer.
-- Müşteri tekliflerini kabul et, kapasiteni yetiştir. Hizmet seviyesi düşerse itibar erir; yüksek itibar büyük müşterileri getirir.
-- Rastgele olaylar: sıcak hava dalgası, şebeke kesintisi, trafik patlaması, elektrik zammı, donanım arızası.
+Rakamlar sektör ortalamalarına dayalı tahminlerdir. Oyun eğitim ve eğlence amaçlıdır.
 
-**Kazanmak:** 50.000 ₺ biriktir. **Kaybetmek:** 3.000 ₺'den fazla borç ya da sıfır itibar.
+## English
 
-Kısayollar: `1`–`4` inşa, `U` yükselt, `R` onar, `S` sat, `I` incele, `H` ısı haritası, `Boşluk` duraklat.
+You run a colocation data center. Customers lease capacity in kW; you keep the power and cooling chain running without interruption.
 
-Oyun her oyun günü sonunda tarayıcıya otomatik kaydedilir.
+- **White space:** 6 kW standard, 15 kW high-density and 40 kW GPU racks; CRAH (120 kW), in-row (40 kW) and CDU (350 kW, liquid) cooling. Rack heat is shared among units in reach, and inlet temperature is tracked against ASHRAE bands.
+- **One-line diagram:** utility → transformers → ATS/generators → UPS → A/B distribution → IT, with live load and N / N+1 / 2N redundancy per subsystem, and an estimated design tier.
+- **Cooling chain:** chillers with outside-temperature-dependent COP, free cooling, thermal storage and aisle containment.
+- **Metrics:** live and 12-month PUE, 365-day availability, monthly P&L, time-of-use energy pricing.
+- **Events:** utility outages, generator fail-to-start, MTBF-based failures, heat waves, energy price hikes, SLA credits.
+- **Goal:** 2 MW leased with ≥ 99.99% availability over the last 365 days.
 
-## GitHub Pages'te yayınlama
-
-1. Bu klasördeki dosyaları bir GitHub deposunun kök dizinine koy.
-2. Depoda **Settings → Pages → Build and deployment** altında kaynak olarak `main` dalını ve `/ (root)` klasörünü seç.
-3. Birkaç dakika sonra oyun `https://<kullanıcı-adı>.github.io/<depo-adı>/` adresinde açılır.
+Figures are estimates based on industry averages; the game is for learning and fun.
